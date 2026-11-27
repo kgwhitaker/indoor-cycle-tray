@@ -16,7 +16,7 @@ include <BOSL2/std.scad>
 render_object = "tray"; // [tray, back_template, rim_template]
 
 // *** Model Parameters ***
-/* [Model Parameters] */
+/* [Tray Parameters] */
 
 // Overall width of the tray
 tray_width = 140;
@@ -39,6 +39,9 @@ phone_cutout_width = 90;
 // Thickness of the bottom.  Needs to be thick enough to handle screws going in to the bottom, but not protruding.
 bottom_thickness = 10;
 
+// *** Mounting Hole Parameters ***
+/* [Mounting Holes] */
+
 // Mounting hole diameter
 mount_hole_diam = 5;
 
@@ -51,13 +54,13 @@ mount_hole_sep_x = 40;
 // Mounting hole separation in y direction
 mount_hole_sep_y = 60;
 
-// Position of the bottom mounting holes from the edge of the tray.  0 will center them on the tray.
+// Position of the mounting holes from the edge bottom of the tray.  0 will center them on the tray.
 mount_hole_bottom_pos = 20;
 
 // *** "Private" variables ***
 /* [Hidden] */
 
-// OpenSCAD System Settings
+// OpenSCAD System Settings - Smooth curves.
 $fa = 1;
 $fs = 0.4;
 
