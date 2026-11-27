@@ -94,8 +94,17 @@ module phone_cutout_template() {
 
   cutout_width = phone_cutout_width - template_tol;
   cutout_height = tray_height - template_tol - wall_thickness;
-  echo(cutout_width = cutout_width);
-  echo(cutout_height = cutout_height);
+  rect([cutout_width, cutout_height], rounding=[0, 0, tray_corner_rounding, tray_corner_rounding]);
+}
+
+// 
+// Creates the bottom template for the remote side of the tray.
+//
+module remote_cutout_template() {
+  cutout_width = tray_width - phone_cutout_width - (wall_thickness * 3) - template_tol;
+  cutout_height = tray_height - template_tol - wall_thickness;
+  echo(cutout_width=cutout_width);
+  echo(cutout_height=cutout_height);
   rect([cutout_width, cutout_height], rounding=[0, 0, tray_corner_rounding, tray_corner_rounding]);
 }
 
@@ -141,9 +150,10 @@ module build_model() {
       remote_cutout();
       mounting_holes();
     }
-  } else {
-    // TODO: Create the template cutout objects for the felt.
+  } else if (render_object == "phone_template") {
     phone_cutout_template();
+  } else if (render_object == "remote_template") {
+    remote_cutout_template();
   }
 }
 build_model();
