@@ -63,6 +63,12 @@ mount_hole_bottom_pos = 20;
 // Tolerance to remove from the cutout size to allow it to fit comfortably in the tray.
 template_tol = 0.5;
 
+// Thickness of the felt. The rim strip sits on the floor felt, so this comes off the strip height.
+felt_thickness = 1;
+
+// Maximum usable length of the felt stock (10.5 in). Each rim piece must fit.
+felt_max_length = 266.7;
+
 // *** "Private" variables ***
 /* [Hidden] */
 
@@ -103,9 +109,45 @@ module phone_cutout_template() {
 module remote_cutout_template() {
   cutout_width = tray_width - phone_cutout_width - (wall_thickness * 3) - template_tol;
   cutout_height = tray_height - template_tol - wall_thickness;
-  echo(cutout_width=cutout_width);
-  echo(cutout_height=cutout_height);
   rect([cutout_width, cutout_height], rounding=[0, 0, tray_corner_rounding, tray_corner_rounding]);
+}
+
+//
+// Creates one of two identical rim (wall lining) pieces for one pocket.
+// The full wall path (side, front corner arc, front, front corner arc, side) is
+// split at the centre of the front wall. Each piece covers one side wall, one
+// corner arc and half the front wall. The back end's top corner is rounded to
+// follow the tray's TOP+BACK edge rounding. Cut 2.
+//
+// Parameters:
+//   pocket_width - Inside width of the pocket (X direction) whose walls the rim lines.
+//
+module rim_template(pocket_width) {
+  r = tray_corner_rounding;
+  pocket_len = tray_height - wall_thickness;
+  full_len = 2 * (pocket_len - r) + (pocket_width - 2 * r) + PI * r;
+  piece_len = (full_len - template_tol) / 2;
+  piece_height = tray_depth - bottom_thickness - felt_thickness - template_tol;
+
+  assert(pocket_width > 2 * r, str("Pocket width ", pocket_width, " must exceed 2 * tray_corner_rounding so the seam lands on the straight front wall."));
+  assert(piece_len <= felt_max_length, str("Rim piece length ", piece_len, " exceeds felt_max_length ", felt_max_length, "."));
+  echo(str("Rim piece (cut 2): length = ", piece_len, " mm, height = ", piece_height, " mm"));
+
+  rect([piece_len, piece_height], rounding=[0, min(r, piece_height), 0, 0]);
+}
+
+//
+// Rim pieces for the phone pocket.
+//
+module phone_rim_template() {
+  rim_template(phone_cutout_width);
+}
+
+//
+// Rim pieces for the remote pocket.
+//
+module remote_rim_template() {
+  rim_template(tray_width - phone_cutout_width - (wall_thickness * 3));
 }
 
 //
@@ -154,6 +196,10 @@ module build_model() {
     phone_cutout_template();
   } else if (render_object == "remote_template") {
     remote_cutout_template();
+  } else if (render_object == "phone_rim_template") {
+    phone_rim_template();
+  } else if (render_object == "remote_rim_template") {
+    remote_rim_template();
   }
 }
 build_model();
