@@ -9,6 +9,12 @@
 // This library must be installed in your instance of OpenScad to use this model.
 include <BOSL2/std.scad>
 
+// *** Render Parameters ***
+/* [Render Options] */
+
+// Chooses what to render.  "tray" renders the tray for 3D printing. Other options are for felt backing cutout templates.
+render_object = "tray"; // [tray, back_template, rim_template]
+
 // *** Model Parameters ***
 /* [Model Parameters] */
 
@@ -16,7 +22,7 @@ include <BOSL2/std.scad>
 tray_width = 140;
 
 // Overall height of the tray
-tray_height = 175;
+tray_height = 125;
 
 // Overall depth of the tray
 tray_depth = 25;
@@ -44,6 +50,9 @@ mount_hole_sep_x = 40;
 
 // Mounting hole separation in y direction
 mount_hole_sep_y = 60;
+
+// Position of the bottom mounting holes from the edge of the tray.  0 will center them on the tray.
+mount_hole_bottom_pos = 20;
 
 // *** "Private" variables ***
 /* [Hidden] */
@@ -84,9 +93,15 @@ module remote_cutout() {
 module mounting_holes() {
   corners = [-1, 1];
 
+  // Calc the y offset for the mounting holes if variable is set to align as configured with the bottom edge.
+  // The margin is from the bottom of the mounting hole to the bottom edge of the tray.
+  y_offset = mount_hole_bottom_pos > 0 ? (tray_height / 2) - (mount_hole_sep_y / 2) - mount_hole_bottom_pos - (mount_hole_diam / 2) : 0;
+
+  //   echo("y_offset = ", y_offset);
+
   for (i = corners) {
     for (j = corners) {
-      translate([i * (mount_hole_sep_x / 2), j * (mount_hole_sep_y / 2), -(mount_hole_depth / 2) - (bottom_thickness / 2)])
+      translate([i * (mount_hole_sep_x / 2), j * ( (mount_hole_sep_y / 2) ) - y_offset, -(mount_hole_depth / 2) - (bottom_thickness / 2)])
         cyl(l=mount_hole_depth, d=mount_hole_diam);
     }
   }
@@ -96,12 +111,17 @@ module mounting_holes() {
 // Builds the entire model
 //
 module build_model() {
-  difference() {
-    tray();
 
+  if (render_object == "tray") {
+    difference() {
+      tray();
+      phone_cutout();
+      remote_cutout();
+      mounting_holes();
+    }
+  } else {
+    // TODO: Create the template cutout objects for the felt.
     phone_cutout();
-    remote_cutout();
-    mounting_holes();;
   }
 }
 build_model();
