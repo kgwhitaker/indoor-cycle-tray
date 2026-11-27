@@ -1,0 +1,21 @@
+{
+    "fileFormatVersion": "1",
+    "parameterSets": {
+        "New set 1": {
+            "bottom_thickness": "10",
+            "mount_hole_bottom_pos": "20",
+            "mount_hole_depth": "8",
+            "mount_hole_diam": "5",
+            "mount_hole_sep_x": "40",
+            "mount_hole_sep_y": "60",
+            "phone_cutout_width": "90",
+            "render_object": "back_template",
+            "template_tol": "5",
+            "tray_corner_rounding": "10",
+            "tray_depth": "25",
+            "tray_height": "125",
+            "tray_width": "140",
+            "wall_thickness": "2"
+        }
+    }
+}

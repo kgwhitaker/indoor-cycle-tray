@@ -57,6 +57,12 @@ mount_hole_sep_y = 60;
 // Position of the mounting holes from the edge bottom of the tray.  0 will center them on the tray.
 mount_hole_bottom_pos = 20;
 
+// *** Felt Template Parameters ***
+/* [Felt Cutout Templates] */
+
+// Tolerance to remove from the cutout size to allow it to fit comfortably in the tray.
+template_tol = 0.5;
+
 // *** "Private" variables ***
 /* [Hidden] */
 
@@ -76,8 +82,19 @@ module tray() {
 //
 module phone_cutout() {
   x_offset = -(tray_width / 2) + (phone_cutout_width / 2) + wall_thickness;
+
   translate([x_offset, wall_thickness, bottom_thickness])
     cuboid([phone_cutout_width, tray_height, tray_depth], rounding=tray_corner_rounding, edges=[FRONT + LEFT, FRONT + RIGHT]);
+}
+
+// 
+// Creates the bottom template for the phone side of the tray.
+//
+module phone_cutout_template() {
+
+  cutout_width = phone_cutout_width - template_tol;
+  cutout_height = tray_height - template_tol - wall_thickness;
+  cuboid([cutout_width, cutout_height, 0], rounding=tray_corner_rounding, edges=[FRONT + LEFT, FRONT + RIGHT]);
 }
 
 //
@@ -124,7 +141,7 @@ module build_model() {
     }
   } else {
     // TODO: Create the template cutout objects for the felt.
-    phone_cutout();
+    phone_cutout_template();
   }
 }
 build_model();
