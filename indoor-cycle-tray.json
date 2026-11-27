@@ -9,7 +9,7 @@
             "mount_hole_sep_x": "40",
             "mount_hole_sep_y": "60",
             "phone_cutout_width": "90",
-            "render_object": "back_template",
+            "render_object": "phone_template",
             "template_tol": "5",
             "tray_corner_rounding": "10",
             "tray_depth": "25",

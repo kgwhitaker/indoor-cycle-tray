@@ -13,7 +13,7 @@ include <BOSL2/std.scad>
 /* [Render Options] */
 
 // Chooses what to render.  "tray" renders the tray for 3D printing. Other options are for felt backing cutout templates.
-render_object = "tray"; // [tray, back_template, rim_template]
+render_object = "tray"; // [tray, phone_template, phone_rim_template, remote_template, remote_rim_template]
 
 // *** Model Parameters ***
 /* [Tray Parameters] */
@@ -52,7 +52,7 @@ mount_hole_depth = 8;
 mount_hole_sep_x = 40;
 
 // Mounting hole separation in y direction
-mount_hole_sep_y = 60;
+mount_hole_sep_y = 50;
 
 // Position of the mounting holes from the edge bottom of the tray.  0 will center them on the tray.
 mount_hole_bottom_pos = 20;
@@ -94,7 +94,9 @@ module phone_cutout_template() {
 
   cutout_width = phone_cutout_width - template_tol;
   cutout_height = tray_height - template_tol - wall_thickness;
-  cuboid([cutout_width, cutout_height, 0], rounding=tray_corner_rounding, edges=[FRONT + LEFT, FRONT + RIGHT]);
+  echo(cutout_width = cutout_width);
+  echo(cutout_height = cutout_height);
+  rect([cutout_width, cutout_height], rounding=[0, 0, tray_corner_rounding, tray_corner_rounding]);
 }
 
 //
