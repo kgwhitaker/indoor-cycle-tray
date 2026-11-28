@@ -36,7 +36,7 @@ You can modify the following parameters in [OpenSCAD Customizer](https://en.wiki
 
 ## Tray Felt Lining
 
-In addition to the 3D printed tray, I lined the inside of the tray with felt. This is to keep things from rattling and give a soft place for the phone and remote to sit. I used [adhesive backed felt](https://a.co/d/0gKstifX) so I could just stick it on the tray. To have the felt cut perfectly for lining the tray, I used a [Cricut Maker](https://cricut.com/en-us/) using the generated SVG files.
+In addition to the 3D printed tray, I lined the inside of the tray with felt. This is to keep things from rattling and give a soft place for the phone and remote to sit. I used [adhesive backed felt](https://a.co/d/0gKstifX) so I could just stick it on the tray. To have the felt cut perfectly for lining the tray, I used a [Cricut Maker](https://cricut.com/en-us/) using the generated SVG files.  In one piece, the rim templates are longer than the felt sheet. To accommodate this, it two pieces that are identical, but mirrored when cut.  The number of cuts for a piece are noted below.
 
 ### Creating the SVG Files and Cutting Felt in Cricut Design Space
 
